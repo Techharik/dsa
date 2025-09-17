@@ -77,3 +77,107 @@ function fizzbuzz(int) {
 
 console.log(fizzbuzz(7));
 
+// find a max profit in a array
+const profitss = [13, 2, 3, 6, 7, 12]
+// max -  1 ,12 - 11profit
+
+
+//O(n) - brut force algo
+function maxProfit(arr) {
+    let leastBuy = [];
+    let maxProfit = 0;
+    for (let i = 0; i < arr.length; i++) {
+
+        for (j = 1; j < arr.length; j++) {      //O(n2)
+
+            let profit = arr[j] - arr[i]
+            if (profit > maxProfit) {
+                maxProfit = profit
+                bestPair = [arr[i], arr[j]];
+            }
+        }
+    }
+    return [leastBuy, maxProfit]
+}
+console.log(maxProfit(profitss));
+
+
+//Greedy single-pass algo
+// [2,4,5,67,2]
+function findMaxProfits(arr) {
+    let minPrice = arr[0];
+    let maxProfit = 0;
+    let bestPair = [arr[0], arr[1]]
+
+    for (let i = 1; i < arr.length; i++) {
+        if (arr[i] - minPrice > maxProfit) {
+            maxProfit = arr[i] - minPrice;
+            bestPair = [minPrice, arr[i]]
+        }
+
+        if (arr[i] < minPrice) {
+            minPrice = arr[i]
+        }
+
+    }
+    return [bestPair, maxProfit]
+};
+// console.log(findMaxProfits([2, 4, 5, 67, 2]))
+
+// array chucks [2,3,4,56,7,3] 3
+
+function arraychuncks(arr, size) {
+
+    let result = [];
+
+    for (let i = 0; i < arr.length; i += size) {
+        result.push(arr.slice(i, i + size))
+    }
+    return result
+}
+
+console.log(arraychuncks([2, 3, 3245, 35, 4, 4, 5546], 2));
+
+
+// 2 pointer add 2 number retrun target
+
+function pointer(arr, target) {
+    // const arr = new Set(arrs);
+
+    const pairs = []
+    for (let i = 0; i < arr.length; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+            result = arr[i] + arr[j];
+            if (result == target) {
+                pairs.push([arr[i], arr[j]])
+            }
+        }
+    }
+    return pairs
+}
+
+
+function TwoPointer(arr, target) {
+    arr.sort((a, b) => a - b); // Must sort first
+    let left = 0;
+    let right = arr.length - 1;
+    let pairs = [];
+
+    while (left < right) {
+        const sum = arr[left] + arr[right];
+
+        if (sum === target) {
+            pairs.push([arr[left], arr[right]]);
+            left++;
+            right--;
+        } else if (sum < target) {
+            left++;
+        } else {
+            right--;
+        }
+    }
+
+    return pairs;
+}
+
+console.log(TwoPointer([2, 2, 4, 9, 3, 1, 26, 25], 4));

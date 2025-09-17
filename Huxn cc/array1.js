@@ -88,7 +88,7 @@ function maxProfit(arr) {
     let maxProfit = 0;
     for (let i = 0; i < arr.length; i++) {
 
-        for (j = 1; j < arr.length; j++) {      //O(n2)
+        for (j = i + 1; j < arr.length; j++) {      //O(n2)
 
             let profit = arr[j] - arr[i]
             if (profit > maxProfit) {

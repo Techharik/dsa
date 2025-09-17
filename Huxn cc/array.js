@@ -37,7 +37,7 @@ class MyAraay {
         this.data[0] = value;
 
         for (let i = 1; i <= this.length; i++) {
-            console.log(i)
+            // console.log(i)
             let nextTemp = this.data[i];
             this.data[i] = temp;
             temp = nextTemp;
@@ -58,13 +58,44 @@ class MyAraay {
         this.length--;
         return this.length
     }
+
+    deleteIndex(index) {
+        if (index === this.length - 1) {
+            console.log('---pop')
+
+            this.pop()
+
+        }
+        if (index === 0) {
+            console.log('---shift')
+            this.shift()
+
+        }
+        if (index !== 0 & index !== this.length - 1) {
+            console.log('---index')
+
+            for (let i = index; i < this.length; i++) {
+                if (i === index) {
+                    delete this.data[i];
+                }
+                this.data[i] = this.data[i + 1];
+
+            };
+            delete this.data[this.length - 1];
+            this.length--;
+            return this.length
+        }
+        return null
+    }
 }
 const numbers = new MyAraay();
 numbers.push('Hari');
 numbers.unshift('Prasath');
 numbers.unshift('Prasath');
+numbers.unshift('Hari');
 numbers.unshift('Prasath');
-numbers.unshift('Prasath');
-numbers.push('Hari');
-numbers.shift()
+// numbers.push('Hari');
+// numbers.shift()
+// numbers.deleteIndex(4)
+numbers.deleteIndex(1)
 console.log(numbers)

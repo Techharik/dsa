@@ -39,7 +39,27 @@ function reverseString(str) {
     while (stack.length > 0) {
         reverseStr += stack.pop()
     }
-    return reverseStr
+    return reverseStr;
 }
 
-console.log(reverseString('Hello world'))
+console.log(reverseString('Hello world'));
+
+const text = "Hello  my name name name is hari and is huxn";
+
+function wordCount(str) {
+    let lowertext = str.toLowerCase();
+
+    const wordMap = {}
+
+    const arr = lowertext.split(" ");
+    for (let word of arr) {
+        if (word in wordMap) {
+            wordMap[word] = wordMap[word] + 1
+        } else {
+            wordMap[word] = 1
+        }
+    }
+    return wordMap
+}
+
+console.log(wordCount(text))

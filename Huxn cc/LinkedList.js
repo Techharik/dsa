@@ -159,25 +159,48 @@ class LinkedList {
         this.head = null;
         this.tail = null;
     }
+    reverse() {
+        if (this.length === 0) return null;
+        if (this.length === 1) return this.length
+        let temp = this.head;
+        this.head = this.tail;
+        this.tail = temp;
+        let prev = null
+        let next = temp;
 
+        for (let i = 0; i < this.length; i++) {
+            next = temp.next
+            temp.next = prev;
+            prev = temp;
+            temp = next;
+        }
+        return this
+    }
 }
 
-const list = new LinkedList('Hello');
+const list = new LinkedList(0);
+list.push(1)
+list.push(2)
+list.push(3)
+list.push(4)
 // list.set(0,2)
-list.push('good')
-list.set('lusu', 0)
-list.insert('badu', 1)
-list.insert('madu', 1)
+// list.push('good')
+// list.set('lusu', 0)
+// list.insert('badu', 1)
+// list.insert('madu', 1)
 // list.push('bad')
 // list.push('strong')
 
 // console.log(list)
 // list.pop()
 // list.unshift('hari')
-console.log(list.size())
+list.reverse()
+console.log(list)
 // list.shift()
 // console.log(list.getfirst())
 // console.log(list.getLast())
 // console.log(list.getByIndex(3), "----")
 // console.log(list.getValue("good"));
 
+
+//reverse Linked List

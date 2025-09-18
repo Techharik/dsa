@@ -156,7 +156,7 @@ function pointer(arr, target) {
     return pairs
 }
 
-
+//
 function TwoPointer(arr, target) {
     arr.sort((a, b) => a - b); // Must sort first
     let left = 0;
@@ -180,4 +180,20 @@ function TwoPointer(arr, target) {
     return pairs;
 }
 
-console.log(TwoPointer([2, 2, 4, 9, 3, 1, 26, 25], 4));
+
+//find the index
+function TwoPointerHash(arr, target) {
+    const newMapHash = {}
+    for (let i = 0; i < arr.length; i++) {
+        const complements = target - arr[i];
+        if (complements in newMapHash && newMapHash[complements] !== i) {
+            return [newMapHash[complements], i]
+        }
+        newMapHash[arr[i]] = i;
+    }
+    return []
+}
+
+
+// console.log(TwoPointer([2, 2, 4, 9, 3, 1, 26, 25], 4));
+console.log(TwoPointerHash([2, 3, 1, 9, 3, 1, 26, 25], 10));

@@ -63,3 +63,13 @@ function wordCount(str) {
 }
 
 console.log(wordCount(text))
+
+var isPalindrome = function (s) {
+    const str = s.toLowerCase().replace(/,/g, "").replace(/:/g, "").replace(/\s+/g, "")
+    const reverse = str.toLowerCase().split("").reverse().join("");
+    console.log(reverse)
+    console.log(str)
+    return str === reverse;
+};
+
+console.log(isPalindrome("A man, a plan, a canal: Panama"))

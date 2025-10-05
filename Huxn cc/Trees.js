@@ -69,10 +69,8 @@ class BST {
                 temp = temp.left
             } else if (value > temp.node) {
                 temp = temp.right
-            } else if (value == temp.node) {
+            } else if (value === temp.node) {
                 return true
-            } else {
-                return false
             }
         }
         return false

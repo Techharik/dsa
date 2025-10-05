@@ -159,6 +159,7 @@ class LinkedList {
         this.head = null;
         this.tail = null;
     }
+
     reverse() {
         if (this.length === 0) return null;
         if (this.length === 1) return this.length
